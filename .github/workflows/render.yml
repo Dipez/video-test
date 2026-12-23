@@ -17,7 +17,7 @@ jobs:
           CAPTION: ${{ inputs.caption }}
         run: |
           printf '%s' "$CAPTION" > caption.txt
-          ffmpeg -y -loop 1 -framerate 30 -i background.jpg -loop 1 -framerate 30 -i character.png -i voice.mp3 \
+          ffmpeg -y -loop 1 -framerate 30 -i background.jpeg -loop 1 -framerate 30 -i character.png -i voice.mp3 \
             -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[bg];[1:v]scale=-1:700[ch];[bg][ch]overlay=x=(W-w)/2:y=H-h-250+15*sin(2*PI*2*t)[s];[s]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=caption.txt:expansion=none:fontsize=70:fontcolor=white:borderw=5:bordercolor=black:x=(w-text_w)/2:y=300,format=yuv420p[v]" \
             -map "[v]" -map 2:a -c:v libx264 -c:a aac -shortest video.mp4
       - uses: actions/upload-artifact@v4
